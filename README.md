@@ -1,4 +1,4 @@
-﻿<p align="center">
+<p align="center">
   <img src="./assets/banner.svg" alt="Remotion Short Editor Banner" width="100%" />
 </p>
 
@@ -67,6 +67,50 @@ Real clips rendered directly with this skill (converted from `1080×1920 @ 60 FP
 
 ---
 
+## Prerequisites & Setup
+
+1. **System Tools**:
+   - **Node.js 18+** & **npm** (for Remotion `4.x`)
+   - **Python 3.10+** (for Whisper alignment & QA scripts)
+   - **FFmpeg & FFprobe** on system `PATH`
+2. **Install Dependencies**:
+   ```bash
+   # Python word-level alignment (faster-whisper)
+   pip install -r requirements.txt
+
+   # Remotion project dependencies (see remotion/package.template.json)
+   npm install remotion @remotion/cli react react-dom
+   ```
+3. **Copy Ready-to-Use Assets into Your Remotion Project**:
+   - Copy `remotion/components/*` into `src/components/vampiresubtitle/`
+   - Copy `scripts/*` into `scripts/`
+   - Copy `sfx/*` into `public/Sfx,Bgm/`
+
+---
+
+## Included Editing Toolkit
+
+### 1. Curated SFX Pack (`sfx/` — 29 files, 1.27 MB)
+Ready-to-use sound effects for transitions, hooks, reveals, reactions, and comedy beats (music tracks intentionally excluded to keep original BGM intact):
+- **Opening & Transitions**: `camera_snap.mp3`, `whoosh.mp3`, `dramatic_whoosh.mp3`
+- **Impacts & Reveals**: `vine_boom.mp3`, `impact_bass_drop.mp3`, `dramatic_boomer.mp3`, `shocked.mp3`, `crowd_gasp.mp3`
+- **Accents & Comedy**: `quick_ting.mp3`, `pop.mp3`, `door_bell_tring.mp3`, `bonk.mp3`, `bruh.mp3`, `record_scratch.mp3`, `windows_xp_error.mp3`, `taco_bell_bong.mp3`, and more.
+
+### 2. Remotion Components (`remotion/components/`)
+- `SubtitleIDN_FX_Composition.tsx` — Entry composition wiring video source, subtitle manifest, FX manifest, frame-0 flash, and safe `subtitleTop` offset.
+- `VampireVideoWithFX.tsx` — Single-instance `<OffthreadVideo>` engine with deterministic frame-based cut transitions (`directional_slide`, `zoom_blur`), punch-ins, camera shakes, color overlays (`desaturate`, `red_tint`), opening flash, and fade-enveloped SFX tracks.
+- `UniversalSubtitleOverlay.tsx` — Kinetic word-by-word subtitle renderer with spring entrance pop, active yellow highlight, selective red dramatic keywords, and stable 2-line wrapping.
+
+### 3. Python Automation Scripts (`scripts/`)
+- `detect_idn_cuts.py` — Detects native scene cuts via FFmpeg scene threshold.
+- `transcribe_new_idn.py` — Extracts WAV and runs `faster_whisper` with `word_timestamps=True`.
+- `inspect_idn_alignment.py` — Diffs `dialogueIDN.txt` vs. Whisper words, measures 20 ms opening RMS, and lists quiet audio gaps for SFX placement.
+- `build_current_idn_subtitles.py` — Builds chunked word-level subtitle manifest JSON.
+- `generate_current_idn_fx.py` — Generates deterministic FX, transition, color overlay, and SFX manifest JSON.
+- `verify_rendered_video.py` — Automated QA verifying resolution, FPS, duration, audio stream, zero black frames, and zero freezes.
+
+---
+
 ## Install as an Agent Skill
 
 Clone this repository into your workspace `.agents/skills/` or global Antigravity skills folder:
@@ -83,13 +127,19 @@ git clone https://github.com/FadhilHumam/Remotion-Short-Editor.git "%USERPROFILE
 
 ```text
 Remotion-Short-Editor/
-├── SKILL.md                       # Complete agent skill instructions & 5-stage runbook
+├── SKILL.md                         # Complete agent skill instructions & 5-stage runbook
+├── requirements.txt                 # Python dependency (faster-whisper)
 ├── references/
-│   └── prompt-template.md         # Reusable production prompt template
+│   └── prompt-template.md           # Reusable production prompt template
+├── remotion/
+│   ├── package.template.json        # Reference Remotion + React package.json
+│   └── components/                  # Remotion composition, FX engine & subtitle overlay
+├── scripts/                         # Cut detection, Whisper alignment, manifest & QA scripts
+├── sfx/                             # 29 curated SFX MP3 files (no BGM)
 ├── assets/
-│   ├── banner.svg                 # Animated hero banner
-│   ├── workflow.svg               # Animated 5-stage pipeline diagram
-│   ├── demo-opening.gif           # Real rendered preview: frame-0 flash & captions
-│   └── demo-climax.gif            # Real rendered preview: transitions & dramatic FX
+│   ├── banner.svg                   # Animated hero banner
+│   ├── workflow.svg                 # Animated 5-stage pipeline diagram
+│   ├── demo-opening.gif             # Real rendered preview: frame-0 flash & captions
+│   └── demo-climax.gif              # Real rendered preview: transitions & dramatic FX
 └── README.md
 ```
