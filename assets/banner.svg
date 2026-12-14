@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1020"/>
+      <stop offset="50%" stop-color="#141b34"/>
+      <stop offset="100%" stop-color="#1f1135"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#facc15"/>
+      <stop offset="50%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="340" rx="20" fill="url(#bg)"/>
+
+  <!-- Ambient animated glows -->
+  <circle cx="200" cy="70" r="190" fill="url(#glow1)">
+    <animate attributeName="cx" values="180;260;180" dur="8s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="1020" cy="270" r="210" fill="url(#glow2)">
+    <animate attributeName="cx" values="1020;940;1020" dur="9s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Subtle grid lines -->
+  <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
+    <line x1="0" y1="85" x2="1200" y2="85"/>
+    <line x1="0" y1="170" x2="1200" y2="170"/>
+    <line x1="0" y1="255" x2="1200" y2="255"/>
+    <line x1="240" y1="0" x2="240" y2="340"/>
+    <line x1="480" y1="0" x2="480" y2="340"/>
+    <line x1="720" y1="0" x2="720" y2="340"/>
+    <line x1="960" y1="0" x2="960" y2="340"/>
+  </g>
+
+  <!-- Left 9:16 phone preview graphic -->
+  <g transform="translate(76, 48)">
+    <rect x="0" y="0" width="136" height="244" rx="22" fill="#0f172a" stroke="url(#accent)" stroke-width="2.5"/>
+    <rect x="10" y="14" width="116" height="216" rx="14" fill="#1e293b"/>
+    <!-- Animated opening flash pulse -->
+    <rect x="10" y="14" width="116" height="216" rx="14" fill="#ffffff" opacity="0">
+      <animate attributeName="opacity" values="0;0.9;0;0;0;0" keyTimes="0;0.04;0.12;0.5;0.8;1" dur="4s" repeatCount="indefinite"/>
+    </rect>
+    <!-- Animated playhead timeline inside phone -->
+    <rect x="22" y="42" width="92" height="6" rx="3" fill="#334155"/>
+    <rect x="22" y="42" width="12" height="6" rx="3" fill="#38bdf8">
+      <animate attributeName="width" values="12;92;12" dur="4s" repeatCount="indefinite"/>
+    </rect>
+    <!-- Animated kinetic subtitle lines inside phone -->
+    <rect x="26" y="150" width="38" height="10" rx="4" fill="#facc15">
+      <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="68" y="150" width="42" height="10" rx="4" fill="#ffffff"/>
+    <rect x="34" y="166" width="68" height="10" rx="4" fill="#fb7185">
+      <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
+    </rect>
+    <!-- Safe zone indicator -->
+    <rect x="24" y="196" width="88" height="16" rx="4" fill="#0f172a" stroke="#64748b" stroke-dasharray="4 3" stroke-width="1"/>
+    <text x="68" y="207" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="8" fill="#94a3b8" font-weight="700">SUBSCRIBER SAFE</text>
+  </g>
+
+  <!-- Title & description -->
+  <g transform="translate(260, 88)">
+    <rect x="0" y="0" width="196" height="28" rx="14" fill="#facc15" fill-opacity="0.14" stroke="#facc15" stroke-opacity="0.5"/>
+    <text x="98" y="18" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#fde047" letter-spacing="1.2">AI AGENT VIDEO SKILL</text>
+
+    <text x="0" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="54" font-weight="900" fill="#ffffff" letter-spacing="-1">Remotion Short Editor</text>
+
+    <text x="0" y="122" font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#cbd5e1">
+      Automated 1080×1920 @ 60 FPS vertical Shorts editing pipeline powered by Remotion &amp; Whisper.
+    </text>
+
+    <!-- Feature pills -->
+    <g transform="translate(0, 150)" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700">
+      <rect x="0" y="0" width="166" height="32" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.45"/>
+      <text x="83" y="20" text-anchor="middle" fill="#7dd3fc">Word-Level Captions</text>
+
+      <rect x="178" y="0" width="150" height="32" rx="8" fill="#1e293b" stroke="#facc15" stroke-opacity="0.45"/>
+      <text x="253" y="20" text-anchor="middle" fill="#fde047">Frame-0 Flash SFX</text>
+
+      <rect x="340" y="0" width="146" height="32" rx="8" fill="#1e293b" stroke="#fb7185" stroke-opacity="0.45"/>
+      <text x="413" y="20" text-anchor="middle" fill="#fda4af">Cut Transitions</text>
+
+      <rect x="498" y="0" width="148" height="32" rx="8" fill="#1e293b" stroke="#a78bfa" stroke-opacity="0.45"/>
+      <text x="572" y="20" text-anchor="middle" fill="#c4b5fd">Mood Color FX</text>
+    </g>
+  </g>
+
+  <!-- Right animated audio waveform bars -->
+  <g transform="translate(1035, 110)">
+    <rect x="0" y="40" width="10" height="40" rx="5" fill="#38bdf8">
+      <animate attributeName="height" values="24;90;34;72;24" dur="1.4s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="58;25;53;34;58" dur="1.4s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="18" y="20" width="10" height="80" rx="5" fill="#facc15">
+      <animate attributeName="height" values="80;30;98;42;80" dur="1.2s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="30;55;21;49;30" dur="1.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="36" y="30" width="10" height="60" rx="5" fill="#fb7185">
+      <animate attributeName="height" values="46;104;28;86;46" dur="1.5s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="47;18;56;27;47" dur="1.5s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="54" y="25" width="10" height="70" rx="5" fill="#a78bfa">
+      <animate attributeName="height" values="70;26;92;36;70" dur="1.3s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="35;57;24;52;35" dur="1.3s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="72" y="45" width="10" height="30" rx="5" fill="#38bdf8">
+      <animate attributeName="height" values="30;76;22;64;30" dur="1.6s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="55;32;59;38;55" dur="1.6s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Top accent bar -->
+  <rect x="0" y="0" width="1200" height="4" rx="2" fill="url(#accent)"/>
+</svg>

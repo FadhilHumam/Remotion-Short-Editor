@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" width="1200" height="250">
+  <defs>
+    <linearGradient id="wbg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="250" rx="16" fill="url(#wbg)"/>
+
+  <text x="600" y="38" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="800" fill="#e2e8f0" letter-spacing="1.5">
+    5-STAGE AUTOMATED EDITING PIPELINE
+  </text>
+
+  <!-- Animated connecting flow line -->
+  <line x1="120" y1="126" x2="1080" y2="126" stroke="url(#lineGrad)" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round">
+    <animate attributeName="stroke-dashoffset" from="36" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </line>
+
+  <!-- Step 1 -->
+  <g transform="translate(36, 72)">
+    <rect width="188" height="128" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2">
+      <animate attributeName="stroke-opacity" values="0.45;1;0.45" dur="3s" begin="0s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="28" cy="28" r="14" fill="#38bdf8"/>
+    <text x="28" y="33" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="900" fill="#0f172a">1</text>
+    <text x="52" y="33" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#f8fafc">Verify Source</text>
+    <text x="16" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">• ffprobe 1080×1920</text>
+    <text x="16" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">• Exact FPS &amp; frames</text>
+    <text x="16" y="104" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">• Read dialogueIDN.txt</text>
+  </g>
+
+  <!-- Step 2 -->
+  <g transform="translate(268, 72)">
+    <rect width="188" height="128" rx="14" fill="#1e293b" stroke="#38bdf8" stroke-width="2">
+      <animate attributeName="stroke-opacity" values="0.45;1;0.45" dur="3s" begin="0.6s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="28" cy="28" r="14" fill="#38bdf8"/>
+    <text x="28" y="33" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="900" fill="#0f172a">2</text>
+    <text x="52" y="33" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#f8fafc">Cuts &amp; Whisper</text>
+    <text x="16" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">• Detect scene cuts</text>
+    <text x="16" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">• Word-level timestamps</text>
+    <text x="16" y="104" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">• Extract contact sheets</text>
+  </g>
+
+  <!-- Step 3 -->
+  <g transform="translate(500, 72)">
+    <rect width="188" height="128" rx="14" fill="#1e293b" stroke="#facc15" stroke-width="2">
+      <animate attributeName="stroke-opacity" values="0.45;1;0.45" dur="3s" begin="1.2s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="28" cy="28" r="14" fill="#facc15"/>
+    <text x="28" y="33" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="900" fill="#0f172a">3</text>
+    <text x="52" y="33" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#f8fafc">Align &amp; Direct</text>
+    <text x="16" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">• VO = source of truth</text>
+    <text x="16" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">• Quiet gap SFX cues</text>
+    <text x="16" y="104" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">• Mood tint / desaturate</text>
+  </g>
+
+  <!-- Step 4 -->
+  <g transform="translate(732, 72)">
+    <rect width="188" height="128" rx="14" fill="#1e293b" stroke="#fb7185" stroke-width="2">
+      <animate attributeName="stroke-opacity" values="0.45;1;0.45" dur="3s" begin="1.8s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="28" cy="28" r="14" fill="#fb7185"/>
+    <text x="28" y="33" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="900" fill="#0f172a">4</text>
+    <text x="52" y="33" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#f8fafc">Build &amp; Test</text>
+    <text x="16" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">• Frame-0 flash + snap</text>
+    <text x="16" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">• 3 test clip renders</text>
+    <text x="16" y="104" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">• Visual grid inspection</text>
+  </g>
+
+  <!-- Step 5 -->
+  <g transform="translate(964, 72)">
+    <rect width="200" height="128" rx="14" fill="#1e293b" stroke="#4ade80" stroke-width="2">
+      <animate attributeName="stroke-opacity" values="0.45;1;0.45" dur="3s" begin="2.4s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="28" cy="28" r="14" fill="#4ade80"/>
+    <text x="28" y="33" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="900" fill="#0f172a">5</text>
+    <text x="52" y="33" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="800" fill="#f8fafc">Render &amp; QA</text>
+    <text x="16" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">• Full 60 FPS H.264 MP4</text>
+    <text x="16" y="84" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">• 0 black frames / freeze</text>
+    <text x="16" y="104" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">• Final beats grid check</text>
+  </g>
+</svg>
